@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QRFlow - Redirecting</title>
+<style>
+body{
+    margin:0;
+    background:#09090f;
+    color:white;
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    text-align:center;
+}
+.box{padding:30px}
+h1 span{color:#a855f7}
+p{color:#aaa}
+</style>
+</head>
+<body>
+<div class="box">
+    <h1>QR<span>FLOW</span></h1>
+    <p id="message">Checking your QR code...</p>
+</div>
+
+<script>
+async function redirectQR(){
+    const message = document.getElementById("message");
+    const id = new URLSearchParams(location.search).get("id");
+
+    if(!id){
+        message.textContent = "QR code ID missing.";
+        return;
+    }
+
+    try{
+        const response = await fetch("../data/qrs.json");
+
+        if(!response.ok) throw new Error("Data unavailable");
+
+        const data = await response.json();
+        const qr = data.qrs.find(item => item.id === id);
+
+        if(!qr){
+            message.textContent = "QR code not found.";
+            return;
+        }
+
+        if(!qr.active){
+            message.textContent = "This QR code is currently disabled.";
+            return;
+        }
+
+        const destination = new URL(qr.url);
+
+        if(!["http:", "https:"].includes(destination.protocol)){
+            throw new Error("Invalid destination");
+        }
+
+        message.textContent = "Redirecting...";
+        location.replace(destination.href);
+
+    }catch(error){
+        message.textContent = "Unable to redirect. Please try again later.";
+    }
+}
+
+redirectQR();
+</script>
+</body>
+</html>
