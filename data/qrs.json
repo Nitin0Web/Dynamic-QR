@@ -1,1 +1,13 @@
 
+{
+  "qrs": [
+    {
+      "id": "QR001",
+      "name": "Google Review",
+      "url": "https://g.page/r/CarYnU5jQg2IEAE/review",
+      "active": true,
+      "scans": 0
+    }
+  ]
+}
+
