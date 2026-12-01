@@ -1,1 +1,73 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QRFlow - Dashboard</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>QR<span>FLOW</span></h2>
+    <p>MAIN MENU</p>
+    <a class="active" href="dashboard.html">Dashboard</a>
+    <a href="#qr-manager">My QR Codes</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#settings">Settings</a>
+</aside>
+
+<main>
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to your QR management system.</p>
+        </div>
+        <button onclick="createQR()">+ Create QR</button>
+    </header>
+
+    <section class="stats">
+        <article>
+            <small>Total QR Codes</small>
+            <h2 id="total">0</h2>
+        </article>
+        <article>
+            <small>Active QR Codes</small>
+            <h2 id="active">0</h2>
+        </article>
+        <article>
+            <small>Total Scans</small>
+            <h2 id="scans">0</h2>
+        </article>
+    </section>
+
+    <section class="panel" id="qr-manager">
+        <h2>QR Code Manager</h2>
+        <div id="qrList"></div>
+    </section>
+
+    <section class="panel">
+        <h2>Create New QR Code</h2>
+        <input id="qrName" placeholder="Enter QR name">
+        <input id="qrUrl" placeholder="Enter destination URL">
+        <button onclick="addQR()">Generate QR Code</button>
+        <div id="qrPreview"></div>
+    </section>
+
+    <section class="panel" id="analytics">
+        <h2>Analytics</h2>
+        <p>Scan analytics will be available after backend integration.</p>
+    </section>
+
+    <section class="panel" id="settings">
+        <h2>Settings</h2>
+        <p>System configuration will be added in the next versions.</p>
+    </section>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
+
