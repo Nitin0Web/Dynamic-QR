@@ -45,6 +45,7 @@ function render() {
       <div>
         <button onclick="editQR('${q.id}')">Edit link</button>
         <button onclick="resetQR('${q.id}')">Reset</button>
+        <button onclick="downloadQR('${q.id}')">Download QR</button>
       </div>
     </div>
   `).join("");
@@ -157,3 +158,32 @@ onAuthStateChanged(auth, async user => {
     qrList.innerHTML = "<p>Please login as admin.</p>";
   }
 });
+window.downloadQR = function(id) {
+    const qrURL =
+        "https://nitin0web.github.io/Dynamic-QR/go/?id=" + id;
+
+    const container = document.createElement("div");
+
+    new QRCode(container, {
+        text: qrURL,
+        width: 1000,
+        height: 1000,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+
+    setTimeout(() => {
+        const canvas = container.querySelector("canvas");
+
+        if (!canvas) {
+            alert("QR generation failed");
+            return;
+        }
+
+        const link = document.createElement("a");
+        link.download = id + "-QR.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    }, 300);
+};
