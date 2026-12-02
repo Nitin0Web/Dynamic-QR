@@ -99,7 +99,7 @@ async function resetQR(id) {
 async function createAllQRs() {
   if (auth.currentUser?.uid !== adminUID) return;
 
-  for (let i = 1; i <= 50; i++) {
+  for (let i = 1; i <= 80; i++) {
     const id = "QR" + String(i).padStart(3, "0");
     const ref = doc(db, "qrs", id);
     const existing = await getDoc(ref);
